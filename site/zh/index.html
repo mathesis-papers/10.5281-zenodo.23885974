@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof of Arkadeep Dutta&#x27;s edge-collision ratio conjecture (OEIS A396659) — Mathesis</title>
+<style>html{color-scheme:light dark}body{max-width:68rem;margin:3rem auto;padding:0 2rem;font:18px/1.7 Georgia,"Noto Serif",serif}header,article{max-width:48rem}h1{font-size:2rem;line-height:1.3;font-weight:500}h2{font-size:1.3rem;margin-top:2rem}a{color:#357053}nav{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin:1.4rem 0}.meta{font:15px/1.6 system-ui,sans-serif}p{overflow-wrap:anywhere}footer{margin-top:3rem;font-size:.9rem}@media(max-width:600px){body{margin:1.5rem auto;padding:0 1.2rem}h1{font-size:1.6rem}}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})"></script>
+</head><body><header><a href="https://papers.trureturing.org/">Mathesis papers</a><h1>Proof of Arkadeep Dutta&#x27;s edge-collision ratio conjecture (OEIS A396659)</h1><p>Haobo Ma, Wenlin Zhang</p></header><nav><a href="../">论文</a></nav><article><p>Haobo Ma和Wenlin Zhang研究这样的行走：走遍所有地点，并在某条有向连接第一次被重复使用时停止。他们证明了Arkadeep Dutta猜想的两个最晚停止时刻之间的计数比值，还证明了两条配套计数公式。</p>
+<p>模型有n个带标签的顶点，每一对有序顶点之间恰有一条有向边，每个顶点也有通向自己的环。反方向算不同的边。行走从固定顶点v出发，长度按边数计算。T(n,k)表示走遍所有顶点、前k−1步用边互异、在第k步首次重复用边的行走数。重复经过顶点并不违规。起点位置始终保留，旋转、反向或重新标号不会被视为相同行走；这些约定会影响答案。</p>
+<p>问题聚焦于几乎用完全部边的边界情形。总共只有n²条边，因此首次重复最迟发生在第n²+1步。作者对所有n≥2证明T(n,n²)/T(n,n²+1)=(2n−1)/n，解决了Dutta在OEIS A396659第16版中记录的猜想。他们还对n≥1证明T(n,n+1)=n!及T(n,n²+1)=(n!)ⁿ，其中n!是从1到n的整数乘积。这把猜测的规律变成了适用于任意规模的精确关系。</p>
+<p>先把E定义为从v出发、每条边恰走一次的行走数。这种行走称为欧拉回路；由于各顶点出入边数相等，它必定回到v。若一段不重复用边的行走只缺一条边，比较各顶点的进入和离开次数，就只剩两类：缺边从终点返回v；或缺边是另一顶点的环，而行走已回到v。这些行走必已覆盖所有顶点。第一类补上缺边便成为欧拉回路，反之删除回路末边即可恢复，所以恰有E条。</p>
+<p>第二类固定缺环顶点a，且a≠v。该行走有n−1个可插入环的位置，分别在a的各条已用出边之前。插入得到欧拉回路；删除回路中唯一的a环，就恢复短行走和被标记的位置。保留位置而不仅是顶点，才保证操作互逆。因此，缺这个环的行走数乘以n−1等于E；对n−1个a求和，第二类总数也为E。不能把a=v混入，因为固定起点会带来不同的首尾位置。</p>
+<p>完整回路之后有n条边可供重复。第一类短行走只有n−1条，因为补回缺边不算重复；第二类则有n条。因此两个目标计数分别为nE和(n−1)E+nE。例如n=2、起点为A时，前缀A→A→B→B缺B→A，最后只能重复B→B；前缀A→A→B→A缺B处的环，最后可重复从A出发的任一边。作者给出的E=2，因而两项计数为6和4，比值为3/2。</p>
+<p>为计算E并证明其为正，作者采用van Aardenne-Ehrenfest与de Bruijn的BEST定理所用的末次离开构造。各非起点顶点的末次出边构成指向v的树：沿父节点方向，离开时间递增，故不能成环。反过来，排列每处出边并把树边放到最后，依序走未用边；出入次数平衡迫使行走只能停在v，若提前停止，未用树边又会一路通向v，产生矛盾。通过Stanley引用的Prüfer对应，树有nⁿ⁻²棵；局部排列在v有n!种，其余各有(n−1)!种，得到nE=(n!)ⁿ及正性。另一公式则先把全部顶点排成以v开头的顺序，再任选一个顶点重访；它先前的出边决定最后的重复边，共(n−1)!n=n!种。</p>
+<p>书面证明覆盖所述全部范围，n=1另行直接处理。作者报告的整行计算核对只到n=4，显式对应核对只涉及n=2、3，不能代替一般证明。据文中说明，所引固定提交版本的Lean源码覆盖比值、正性及插环论证，并未声称形式化了配套阶乘公式。此文的意义在于用两种可逆构造解释边界计数关系；它没有给出中间停止时刻的一般公式，也没有提出另一项待解猜想。</p></article><footer><a href="https://mathesis-omega-research.apps.chrono-ai.fun/contribute">Contribute to the mathematics and its formalization</a></footer></body></html>

@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "method": "exact integer subset dynamic programming and explicit trail bijections",
+  "fixed_start": 0,
+  "rows": [
+    {
+      "n": 1,
+      "row": [
+        1
+      ],
+      "euler_count": 1,
+      "peak_layer_states": 1
+    },
+    {
+      "n": 2,
+      "row": [
+        2,
+        6,
+        4
+      ],
+      "euler_count": 2,
+      "peak_layer_states": 3
+    },
+    {
+      "n": 3,
+      "row": [
+        6,
+        40,
+        118,
+        204,
+        288,
+        360,
+        216
+      ],
+      "euler_count": 72,
+      "peak_layer_states": 37
+    },
+    {
+      "n": 4,
+      "row": [
+        24,
+        270,
+        1536,
+        5916,
+        17976,
+        47016,
+        106992,
+        209232,
+        350784,
+        490752,
+        580608,
+        580608,
+        331776
+      ],
+      "euler_count": 82944,
+      "peak_layer_states": 1260
+    }
+  ],
+  "explicit_bijections": [
+    {
+      "n": 2,
+      "almost_complete_trails": 4,
+      "return_trails": 2,
+      "euler_walks": 2,
+      "loop_insertion": [
+        {
+          "vertex": 1,
+          "missing_loop_trails": 2,
+          "marked_cuts": 2
+        }
+      ],
+      "short_collisions": 6,
+      "long_collisions": 4,
+      "all_inverse_checks_passed": true,
+      "last_exit_bijection": {
+        "n": 2,
+        "rooted_trees": 1,
+        "local_order_data": 2,
+        "euler_walks": 2,
+        "both_directions_checked": true
+      }
+    },
+    {
+      "n": 3,
+      "almost_complete_trails": 144,
+      "return_trails": 72,
+      "euler_walks": 72,
+      "loop_insertion": [
+        {
+          "vertex": 1,
+          "missing_loop_trails": 36,
+          "marked_cuts": 72
+        },
+        {
+          "vertex": 2,
+          "missing_loop_trails": 36,
+          "marked_cuts": 72
+        }
+      ],
+      "short_collisions": 360,
+      "long_collisions": 216,
+      "all_inverse_checks_passed": true,
+      "last_exit_bijection": {
+        "n": 3,
+        "rooted_trees": 3,
+        "local_order_data": 72,
+        "euler_walks": 72,
+        "both_directions_checked": true
+      }
+    }
+  ],
+  "pruefer_bijections": [
+    {
+      "n": 2,
+      "trees_and_words": 1,
+      "both_directions_checked": true
+    },
+    {
+      "n": 3,
+      "trees_and_words": 3,
+      "both_directions_checked": true
+    },
+    {
+      "n": 4,
+      "trees_and_words": 16,
+      "both_directions_checked": true
+    },
+    {
+      "n": 5,
+      "trees_and_words": 125,
+      "both_directions_checked": true
+    },
+    {
+      "n": 6,
+      "trees_and_words": 1296,
+      "both_directions_checked": true
+    }
+  ],
+  "oeis_revision_16_rows_match": true,
+  "all_three_formula_checks": true,
+  "scope": "Exact full rows and three formula checks for n=1..4; omitted-edge, loop-insertion and last-exit bijections for n=2,3; Pruefer bijections for n=2..6. Finite checks, not an all-input proof."
+}

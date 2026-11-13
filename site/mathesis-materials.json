@@ -1,0 +1,14 @@
+{
+  "schema": "mathesis.materials.v1",
+  "work": "oeis-a396659-edge-collision-ratio",
+  "version": 4,
+  "repository_url": "https://github.com/mathesis-papers/6aec384e8c2e4599d306bbc2",
+  "site_url": "https://papers.trureturing.org/6aec384e8c2e4599d306bbc2/",
+  "doi": "10.5281/zenodo.23885975",
+  "reading": {
+    "en": "https://papers.trureturing.org/6aec384e8c2e4599d306bbc2/en/",
+    "zh": "https://papers.trureturing.org/6aec384e8c2e4599d306bbc2/zh/"
+  },
+  "slides": [],
+  "visualizations": []
+}
