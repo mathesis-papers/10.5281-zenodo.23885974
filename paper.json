@@ -2,16 +2,16 @@
   "files": {
     "pdf": {
       "bytes": 73756,
-      "matches_public": null,
+      "matches_public": true,
       "path": "paper.pdf",
-      "public_sha256": null,
+      "public_sha256": "d0b0257c8b72b82a0c9331362bfd6f28fee6cd9685b33aec28b3f176cb925d52",
       "sha256": "d0b0257c8b72b82a0c9331362bfd6f28fee6cd9685b33aec28b3f176cb925d52"
     },
     "source": {
       "bytes": 12767,
-      "matches_public": null,
+      "matches_public": true,
       "path": "source.archive",
-      "public_sha256": null,
+      "public_sha256": "d74e5e49909c55c1e46eb9639136c83beef7283b09d81537e79ec0c3b730e054",
       "sha256": "d74e5e49909c55c1e46eb9639136c83beef7283b09d81537e79ec0c3b730e054"
     }
   },
@@ -38,6 +38,8 @@
     "license": "CC-BY-4.0",
     "msc": [],
     "pdf": {
+      "bytes": 73756,
+      "sha256": "d0b0257c8b72b82a0c9331362bfd6f28fee6cd9685b33aec28b3f176cb925d52",
       "url": "/api/v1/collected-papers/oeis-a396659-edge-collision-ratio/files/pdf?version=4"
     },
     "previous_version": null,
@@ -46,6 +48,8 @@
     "record": "oeis-a396659-edge-collision-ratio",
     "repository_name": "10.5281-zenodo.23885974",
     "source": {
+      "bytes": 12767,
+      "sha256": "d74e5e49909c55c1e46eb9639136c83beef7283b09d81537e79ec0c3b730e054",
       "url": "/api/v1/collected-papers/oeis-a396659-edge-collision-ratio/files/source?version=4"
     },
     "title": "Proof of Arkadeep Dutta's edge-collision ratio conjecture (OEIS A396659)",
